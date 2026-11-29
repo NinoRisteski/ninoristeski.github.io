@@ -309,12 +309,22 @@
 <script>
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SPEED = 0.55;  // playback rate: < 1 plays every animation slower
+  const PAUSE = 4000;  // ms to hold the finished frame before restarting
   document.querySelectorAll('.fx .anim').forEach(fig => {
     let timer = null;
-    const run = () => { fig.classList.remove('run'); void fig.offsetWidth; fig.classList.add('run'); };
+    const run = () => {
+      fig.classList.remove('run'); void fig.offsetWidth; fig.classList.add('run');
+      let end = 0;
+      fig.getAnimations({ subtree: true }).forEach(a => {
+        a.playbackRate = SPEED;
+        end = Math.max(end, a.effect.getComputedTiming().endTime);
+      });
+      timer = setTimeout(run, end / SPEED + PAUSE);
+    };
     new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { if (!timer) { run(); timer = setInterval(run, +fig.dataset.cycle || 6000); } }
-      else { clearInterval(timer); timer = null; }
+      if (e.isIntersecting) { if (!timer) run(); }
+      else { clearTimeout(timer); timer = null; }
     }), { threshold: 0.4 }).observe(fig);
   });
 })();
