@@ -11,13 +11,12 @@
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
     <title>I Visualized My Latest Contributions to tinygrad</title>
     <style>
-        .fx { --blue:#1f4f7a; --red:#9f2d20; --gold:#a36a13; --gray:#cfcdc6; --line:rgba(17,16,14,0.22); --soft:rgba(17,16,14,0.05); --mut:rgba(17,16,14,0.62); --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
+        .fx { --blue:#1f4f7a; --red:#9f2d20; --gold:#a36a13; --line:rgba(17,16,14,0.22); --soft:rgba(17,16,14,0.05); --mut:rgba(17,16,14,0.62); --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
         .fx * { border-radius:0; }
-        .fx .lede { color:var(--mut); }
         .fx h2 { margin-top:2.2rem; }
+        .fx h2:first-child { margin-top:0.4rem; }
         .fx .meta { margin:-0.2rem 0 0.7rem; font-size:0.68rem; color:var(--mut); letter-spacing:0.03em; }
         .fx .meta a { color:var(--mut); }
-        .fx .cap { margin:0 0 0.4rem; color:var(--mut); font-size:0.7rem; line-height:1.45; }
         .fx .mono, .fx code { font-family:var(--mono); }
         .fx .diff { margin:0.8rem 0; border:1px solid var(--line); font:0.68rem/1.6 var(--mono); overflow-x:auto; }
         .fx .diff div { padding:0 0.6rem; white-space:pre-wrap; overflow-wrap:anywhere; }
@@ -25,49 +24,70 @@
         .fx .diff .h { padding:0.25rem 0.6rem; color:var(--mut); border-bottom:1px solid var(--line); }
         .fx .diff .rm { background:rgba(159,45,32,0.08); color:#6e1f16; }
         .fx .diff .ad { background:rgba(31,79,122,0.09); color:#163a5b; }
-        .fx .ba { display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin:0.9rem 0 0.7rem; }
-        .fx .pn { border:1px solid var(--line); padding:0.6rem 0.7rem 0.7rem; min-width:0; }
+        .fx .ba { display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; margin:0.9rem 0 0.4rem; }
+        .fx .pn { border:1px solid var(--line); padding:0.6rem 0.7rem 0.8rem; min-width:0; min-height:9.5rem; }
         .fx .pn.before { border-top:3px solid var(--red); }
         .fx .pn.after { border-top:3px solid var(--blue); }
-        .fx .tag { display:block; margin-bottom:0.45rem; font-size:0.6rem; font-weight:700; letter-spacing:0.12em; }
+        .fx .tag { display:block; margin-bottom:0.55rem; font-size:0.6rem; font-weight:700; letter-spacing:0.12em; }
         .fx .before .tag { color:var(--red); }
         .fx .after .tag { color:var(--blue); }
-        .fx .pn p { margin:0.4rem 0 0; font-size:0.72rem; line-height:1.45; }
         .fx .ok, .fx .no { display:inline-block; padding:0 0.35rem; font-size:0.62rem; font-weight:700; letter-spacing:0.05em; color:#fff; }
         .fx .ok { background:var(--blue); }
         .fx .no { background:var(--red); }
-        .fx .rows { display:grid; grid-template-columns:auto 1fr; gap:0.3rem 0.6rem; align-items:center; font-size:0.7rem; }
+        .fx .rows { display:grid; grid-template-columns:auto 1fr; gap:0.35rem 0.6rem; align-items:center; font-size:0.7rem; }
         .fx .rows .hl { outline:2px solid var(--gold); outline-offset:2px; }
         .fx .cells { display:flex; gap:3px; flex-wrap:wrap; }
-        .fx .cell { min-width:2.2rem; padding:0.2rem 0.3rem; border:1px solid var(--line); text-align:center; font:0.66rem var(--mono); }
+        .fx .cell { display:inline-block; min-width:2.2rem; padding:0.2rem 0.3rem; border:1px solid var(--line); background:#fff; text-align:center; font:0.66rem var(--mono); }
         .fx .cell.lab { background:var(--blue); border-color:var(--blue); color:#fff; }
-        .fx .cell.ign { background:#fff; border-style:dashed; color:var(--mut); }
+        .fx .cell.ign { border-style:dashed; color:var(--mut); }
         .fx .cell.pick { background:var(--gold); border-color:var(--gold); color:#fff; }
         .fx .cell.on { background:var(--soft); }
-        .fx .eq { margin-top:0.5rem; font:0.72rem var(--mono); }
+        .fx .eq { margin-top:0.6rem; font:0.74rem var(--mono); }
+        .fx .eq > span { display:inline-block; }
         .fx .eq b { font-size:0.95rem; }
-        .fx .lbl { display:block; margin:0.45rem 0 0.2rem; font-size:0.6rem; color:var(--mut); letter-spacing:0.06em; text-transform:uppercase; }
-        .fx .flow { display:flex; flex-wrap:wrap; align-items:center; gap:0.3rem; font:0.64rem var(--mono); }
-        .fx .flow .st { border:1px solid var(--line); padding:0.15rem 0.35rem; background:#fff; }
-        .fx .flow .ar { color:var(--mut); }
-        .fx .flow .bad { border-color:var(--red); color:var(--red); }
-        .fx .flow .good { border-color:var(--blue); color:var(--blue); }
+        .fx .lbl { display:block; margin:0.5rem 0 0.25rem; font-size:0.6rem; color:var(--mut); letter-spacing:0.06em; text-transform:uppercase; }
+        .fx .flow { display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem; font:0.64rem var(--mono); }
+        .fx .flow + .flow { margin-top:0.45rem; }
+        .fx .flow > span { display:inline-block; }
+        .fx .st { display:inline-block; border:1px solid var(--line); padding:0.15rem 0.35rem; background:#fff; }
+        .fx .ar { color:var(--mut); }
+        .fx .bad { border-color:var(--red); color:var(--red); }
+        .fx .good { border-color:var(--blue); color:var(--blue); }
+        .fx .mat { display:inline-flex; flex-direction:column; gap:2px; vertical-align:middle; }
+        .fx .mat > span { display:block; }
         .fx .dt { display:inline-block; padding:0 0.3rem; font:0.6rem var(--mono); color:#fff; }
         .fx .f16 { background:var(--gold); }
         .fx .f32 { background:var(--blue); }
         .fx svg { display:block; width:100%; height:auto; }
-        .fx svg text { fill:var(--text-color); font-family:'Roboto',Arial,sans-serif; font-size:12px; }
-        .fx .sum { display:grid; grid-template-columns:auto 1fr auto; gap:0; margin:0.9rem 0; border:1px solid var(--line); font-size:0.72rem; }
-        .fx .sum > div { padding:0.35rem 0.6rem; border-bottom:1px solid var(--line); }
-        .fx .sum > div:nth-last-child(-n+3) { border-bottom:0; }
-        .fx .sum .hd { font-size:0.6rem; color:var(--mut); letter-spacing:0.08em; text-transform:uppercase; }
-        .fx .sum .n { font-family:var(--mono); }
-        .fx .sum .ln { font-family:var(--mono); text-align:right; white-space:nowrap; }
-        .fx .tk { margin:0.3rem 0 0 1.1rem; padding:0; font-size:0.85rem; }
-        .fx .tk li { margin-bottom:0.35rem; }
-        @media (max-width:640px) {
-            .fx .ba { grid-template-columns:1fr; }
-        }
+        .fx svg text { fill:var(--text-color); font-family:'Roboto',Arial,sans-serif; font-size:13px; }
+        .fx svg .dot { opacity:0; }
+
+        @keyframes fx-in { from { opacity:0; transform:translateY(6px); } }
+        @keyframes fx-pop { 0% { opacity:0; transform:scale(0.6); } 70% { opacity:1; transform:scale(1.08); } }
+        @keyframes fx-fade { from { opacity:0; } }
+        @keyframes fx-shake { 0%,100% { transform:none; } 20% { transform:translateX(-4px); } 40% { transform:translateX(4px); } 60% { transform:translateX(-3px); } 80% { transform:translateX(3px); } }
+        @keyframes fx-hl { from { outline-color:transparent; } }
+        @keyframes fx-gold { from { background:#fff; border-color:var(--line); color:var(--text-color); } }
+        @keyframes fx-drop { from { opacity:0; transform:translateY(-100%); } }
+        .run .in { animation:fx-in 0.45s ease-out var(--d,0s) both; }
+        .run .pop { animation:fx-pop 0.4s ease-out var(--d,0s) both; }
+        .run .fade { animation:fx-fade 0.4s ease-out var(--d,0s) both; }
+        .run .shake { animation:fx-shake 0.45s ease-in-out var(--d,0s) both; }
+        .run .hl { animation:fx-hl 0.6s ease var(--d,0s) both; }
+        .run .goldin { animation:fx-gold 0.4s ease var(--d,0s) both; }
+        .run .drop { animation:fx-drop 0.45s ease-out var(--d,0s) both; }
+
+        @keyframes fx-fwdB { 0% { opacity:0; transform:translate(196px,37px); } 5% { opacity:1; transform:translate(196px,37px); } 90% { opacity:1; transform:translate(222px,37px); } 100% { opacity:0; transform:translate(222px,37px); } }
+        @keyframes fx-bwdB { 0% { opacity:0; transform:translate(257px,58px); } 3% { opacity:1; transform:translate(257px,58px); } 20% { transform:translate(257px,90px); } 80% { transform:translate(155px,90px); } 97% { opacity:1; transform:translate(155px,60px); } 100% { opacity:0; transform:translate(155px,60px); } }
+        @keyframes fx-fwdA { 0% { opacity:0; transform:translate(80px,37px); } 5% { opacity:1; transform:translate(80px,37px); } 35% { transform:translate(115px,37px); } 60% { transform:translate(195px,37px); } 92% { opacity:1; transform:translate(225px,37px); } 100% { opacity:0; transform:translate(225px,37px); } }
+        @keyframes fx-bwdA { 0% { opacity:0; transform:translate(257px,58px); } 3% { opacity:1; transform:translate(257px,58px); } 13% { transform:translate(257px,90px); } 88% { transform:translate(45px,90px); } 97% { opacity:1; transform:translate(45px,60px); } 100% { opacity:0; transform:translate(45px,60px); } }
+        .run .fwdB { animation:fx-fwdB 0.9s linear 0.4s both; }
+        .run .bwdB { animation:fx-bwdB 1.5s linear 1.7s both; }
+        .run .fwdA { animation:fx-fwdA 1.3s linear 0.3s both; }
+        .run .bwdA { animation:fx-bwdA 1.9s linear 1.7s both; }
+
+        @media (prefers-reduced-motion: reduce) { .fx .run * { animation:none !important; } }
+        @media (max-width:640px) { .fx .ba { grid-template-columns:1fr; } .fx .pn { min-height:0; } }
     </style>
 </head>
 <body>
@@ -81,54 +101,34 @@
         </header>
 
         <main class="blog-post-content fx">
-            <p class="lede">In November I got six PRs merged into tinygrad. None of them are big. Together they changed 22 lines of tinygrad’s source, plus tests. But each one fixed something that broke when you actually used it: a loss that was off by 2×, an optimizer that crashed, a checkpoint that wouldn’t load. Here’s every fix, what went wrong, and what it looks like before and after.</p>
-
-            <div class="sum">
-                <div class="hd">PR</div><div class="hd">What broke</div><div class="hd" style="text-align:right">Source lines</div>
-                <div class="n"><a href="#f1">#19325</a></div><div>Conv2d rejected <code>stride=(1, 1)</code> with <code>padding='same'</code></div><div class="ln">+1 −1</div>
-                <div class="n"><a href="#f2">#19353</a></div><div>Cross entropy ignored <code>ignore_index=-1</code> and halved the loss</div><div class="ln">+4 −4</div>
-                <div class="n"><a href="#f3">#19337</a></div><div><code>nll_loss</code> crashed on unbatched input</div><div class="ln">+2 −1</div>
-                <div class="n"><a href="#f4">#19520</a></div><div><code>dropout(1.0)</code> cut the gradient off</div><div class="ln">+1 −1</div>
-                <div class="n"><a href="#f5">#19557</a></div><div>Checkpoints with expanded tensors failed to load</div><div class="ln">+1 −1</div>
-                <div class="n"><a href="#f6">#19630</a></div><div>BatchNorm running stats crashed in mixed precision</div><div class="ln">+3 −2</div>
-            </div>
-
-            <!-- 1 -->
             <h2 id="f1">1. Conv2d said no to stride=(1, 1)</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19325">#19325</a> · merged Nov 14 · tinygrad/nn/__init__.py</p>
-            <p><code>padding='same'</code> only makes sense when the stride is 1, so Conv2d checks for that. The check was <code>stride != 1</code>. That works if you pass an int. But stride can also be a tuple, and in Python <code>(1, 1) != 1</code> is <code>True</code>, because a tuple never equals an int. So a perfectly valid <code>stride=(1, 1)</code> got rejected, even though it means exactly the same thing as <code>stride=1</code>.</p>
-            <p>The fix turns the stride into a tuple and checks each value. Both forms now work, and strides above 1 are still rejected.</p>
             <div class="diff">
                 <div class="h">tinygrad/nn/__init__.py</div>
                 <div class="rm">- if stride != 1: raise ValueError("padding='same' is not supported for strided convolutions")</div>
                 <div class="ad">+ if any(s != 1 for s in make_tuple(stride, 1)): raise ValueError("padding='same' is not supported for strided convolutions")</div>
             </div>
-            <div class="ba">
+            <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · stride != 1</span>
                     <div class="rows">
-                        <span class="mono">stride=1</span><span><span class="ok">BUILDS</span></span>
-                        <span class="mono hl">stride=(1, 1)</span><span><span class="no">VALUEERROR</span></span>
-                        <span class="mono">stride=2</span><span><span class="no">VALUEERROR</span></span>
-                        <span class="mono">stride=(1, 2)</span><span><span class="no">VALUEERROR</span></span>
+                        <span class="mono in" style="--d:0.2s">stride=1</span><span><span class="ok pop" style="--d:0.6s">BUILDS</span></span>
+                        <span class="in" style="--d:0.9s"><span class="mono hl" style="--d:3.6s">stride=(1, 1)</span></span><span><span class="no pop" style="--d:1.3s">VALUEERROR</span></span>
+                        <span class="mono in" style="--d:1.6s">stride=2</span><span><span class="no pop" style="--d:2.0s">VALUEERROR</span></span>
+                        <span class="mono in" style="--d:2.3s">stride=(1, 2)</span><span><span class="no pop" style="--d:2.7s">VALUEERROR</span></span>
                     </div>
                 </div>
                 <div class="pn after"><span class="tag">AFTER · check every value</span>
                     <div class="rows">
-                        <span class="mono">stride=1</span><span><span class="ok">BUILDS</span></span>
-                        <span class="mono hl">stride=(1, 1)</span><span><span class="ok">BUILDS</span></span>
-                        <span class="mono">stride=2</span><span><span class="no">VALUEERROR</span></span>
-                        <span class="mono">stride=(1, 2)</span><span><span class="no">VALUEERROR</span></span>
+                        <span class="mono in" style="--d:0.2s">stride=1</span><span><span class="ok pop" style="--d:0.6s">BUILDS</span></span>
+                        <span class="in" style="--d:0.9s"><span class="mono hl" style="--d:3.6s">stride=(1, 1)</span></span><span><span class="ok pop" style="--d:1.3s">BUILDS</span></span>
+                        <span class="mono in" style="--d:1.6s">stride=2</span><span><span class="no pop" style="--d:2.0s">VALUEERROR</span></span>
+                        <span class="mono in" style="--d:2.3s">stride=(1, 2)</span><span><span class="no pop" style="--d:2.7s">VALUEERROR</span></span>
                     </div>
                 </div>
             </div>
-            <p class="cap">Only the highlighted case changes. Real strided convolutions are still rejected, as they should be.</p>
 
-            <!-- 2 -->
             <h2 id="f2">2. The loss was half what it should be</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19353">#19353</a> · merged Nov 15 · tinygrad/mixin/op.py</p>
-            <p>I was running the MNIST example and set two labels to <code>-1</code> to simulate unlabeled samples. <code>sparse_categorical_crossentropy</code> has <code>ignore_index=-1</code> as its default, so those two samples should just be skipped. The loss came out as 1.7724. It should have been 3.5448, exactly double.</p>
-            <p>The cause was one special case: when <code>ignore_index</code> was <code>-1</code>, masking was turned off completely. The ignored samples added nothing to the sum, but they still counted in the divisor. So the mean was split across all 4 samples instead of the 2 labeled ones, which halved both the loss and the gradients.</p>
-            <p>The fix drops the special case and always builds the mask. It applies the mask with <code>where</code>, which also keeps gradients at zero when every label is ignored.</p>
             <div class="diff">
                 <div class="h">tinygrad/mixin/op.py · sparse_categorical_crossentropy</div>
                 <div class="rm">- loss_mask = Y.ne(ignore_index) if ignore_index != -1 else Y.const_like(True, dtypes.bool)</div>
@@ -140,118 +140,101 @@
                 <div class="ad">+ smoothing = label_smoothing * log_probs.mean(-1)</div>
                 <div class="ad">+ unreduced = loss_mask.where((1 - label_smoothing) * (log_probs * y).sum(-1) + smoothing, 0)</div>
             </div>
-            <div class="ba">
+            <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · no mask when ignore_index=-1</span>
                     <span class="lbl">Labels</span>
-                    <div class="cells"><span class="cell lab">label</span><span class="cell ign">-1</span><span class="cell lab">label</span><span class="cell ign">-1</span></div>
+                    <div class="cells"><span class="cell lab in" style="--d:0.2s">label</span><span class="cell ign in" style="--d:0.35s">-1</span><span class="cell lab in" style="--d:0.5s">label</span><span class="cell ign in" style="--d:0.6499999999999999s">-1</span></div>
                     <span class="lbl">Counted in the mean</span>
-                    <div class="cells"><span class="cell on">1</span><span class="cell on">1</span><span class="cell on">1</span><span class="cell on">1</span></div>
-                    <div class="eq">7.0896 / 4 = <b style="color:var(--red)">1.7724</b></div>
+                    <div class="cells"><span class="cell on pop" style="--d:1.1s">1</span><span class="cell on pop" style="--d:1.4000000000000001s">1</span><span class="cell on pop" style="--d:1.7000000000000002s">1</span><span class="cell on pop" style="--d:2.0s">1</span></div>
+                    <div class="eq"><span class="in" style="--d:2.5s">7.0896</span> <span class="pop" style="--d:2.9s">/ 4</span> <span class="pop" style="--d:3.4s">= <b style="color:var(--red)">1.7724</b></span></div>
                 </div>
                 <div class="pn after"><span class="tag">AFTER · always mask</span>
                     <span class="lbl">Labels</span>
-                    <div class="cells"><span class="cell lab">label</span><span class="cell ign">-1</span><span class="cell lab">label</span><span class="cell ign">-1</span></div>
+                    <div class="cells"><span class="cell lab in" style="--d:0.2s">label</span><span class="cell ign in" style="--d:0.35s">-1</span><span class="cell lab in" style="--d:0.5s">label</span><span class="cell ign in" style="--d:0.6499999999999999s">-1</span></div>
                     <span class="lbl">Counted in the mean</span>
-                    <div class="cells"><span class="cell on">1</span><span class="cell">0</span><span class="cell on">1</span><span class="cell">0</span></div>
-                    <div class="eq">7.0896 / 2 = <b style="color:var(--blue)">3.5448</b></div>
+                    <div class="cells"><span class="cell on pop" style="--d:1.1s">1</span><span class="cell pop" style="--d:1.4000000000000001s">0</span><span class="cell on pop" style="--d:1.7000000000000002s">1</span><span class="cell pop" style="--d:2.0s">0</span></div>
+                    <div class="eq"><span class="in" style="--d:2.5s">7.0896</span> <span class="pop" style="--d:2.9s">/ 2</span> <span class="pop" style="--d:3.4s">= <b style="color:var(--blue)">3.5448</b></span></div>
                 </div>
             </div>
-            <p class="cap">7.0896 is the summed loss of the two labeled samples. The numerator was already right; only the divisor was wrong.</p>
 
-            <!-- 3 -->
             <h2 id="f3">3. nll_loss crashed without a batch</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19337">#19337</a> · merged Nov 16 · tinygrad/mixin/op.py</p>
-            <p><code>cross_entropy</code> already handled unbatched inputs, but <code>nll_loss</code> assumed a batch dimension. It always picked the target class along dim 1. Give it a single sample, a 1-D tensor of class scores with a scalar target, and there is no dim 1, so it crashes. Unbatched calls are handy for debugging, and PyTorch supports them, so this was worth fixing.</p>
-            <p>The fix uses the same approach as <code>cross_entropy</code>: the classes live on dim 0 when the input is 1-D, and on dim 1 otherwise.</p>
             <div class="diff">
                 <div class="h">tinygrad/mixin/op.py · nll_loss</div>
                 <div class="rm">- nll = -self.gather(1, Y.unsqueeze(1)).squeeze(1) * masked_weight</div>
                 <div class="ad">+ classes_dim = 0 if self.ndim == 1 else 1</div>
                 <div class="ad">+ nll = -self.gather(classes_dim, Y.unsqueeze(classes_dim)).squeeze(classes_dim) * masked_weight</div>
             </div>
-            <div class="ba">
+            <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · always gather on dim 1</span>
-                    <span class="lbl">Input x, shape (2,) · target 1</span>
-                    <div class="cells"><span class="cell">x[0]</span><span class="cell">x[1]</span></div>
-                    <div class="eq" style="margin-top:0.7rem">x.gather(1, …) <span class="no">CRASH</span></div>
-                    <p>A 1-D tensor has no dim 1.</p>
+                    <span class="lbl">x, shape (2,) · target 1</span>
+                    <div class="cells shake" style="--d:1.8s"><span class="cell in" style="--d:0.2s">x[0]</span><span class="cell in" style="--d:0.4s">x[1]</span></div>
+                    <div class="eq"><span class="in" style="--d:1.0s">x.gather(1, …)</span> <span class="no pop" style="--d:2.2s">CRASH</span></div>
                 </div>
                 <div class="pn after"><span class="tag">AFTER · classes on dim 0 when 1-D</span>
-                    <span class="lbl">Input x, shape (2,) · target 1</span>
-                    <div class="cells"><span class="cell">x[0]</span><span class="cell pick">x[1]</span></div>
-                    <div class="eq" style="margin-top:0.7rem">x.gather(0, …) → loss = <b style="color:var(--blue)">−x[1]</b></div>
-                    <p>Batched inputs still gather on dim 1, so nothing else changes.</p>
+                    <span class="lbl">x, shape (2,) · target 1</span>
+                    <div class="cells"><span class="cell in" style="--d:0.2s">x[0]</span><span class="in" style="--d:0.4s"><span class="cell pick goldin" style="--d:1.8s">x[1]</span></span></div>
+                    <div class="eq"><span class="in" style="--d:1.0s">x.gather(0, …)</span> <span class="pop" style="--d:2.4s">→ loss = <b style="color:var(--blue)">−x[1]</b></span></div>
                 </div>
             </div>
-            <p class="cap">This is the exact case in the new test, checked against <code>torch.nn.functional.nll_loss(x, torch.tensor(1))</code>.</p>
 
-            <!-- 4 -->
             <h2 id="f4">4. dropout(1.0) cut the gradient off</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19520">#19520</a> · merged Nov 23 · tinygrad/mixin/rand.py</p>
-            <p>I was running the MNIST GAN with dropout set to 1. The forward pass correctly returned zeros, but on the backward pass some of the discriminator’s gradients were left as <code>None</code>, so the optimizer failed.</p>
-            <p>The reason: with <code>p == 1</code>, dropout returned <code>self.const_like(0)</code>. That’s a brand-new constant tensor with no connection to the input. Backprop follows the graph, and the graph no longer led back to the weights, so they never got a gradient at all. Returning <code>self * 0</code> gives the same zeros but keeps the connection, so the gradient arrives as 0 instead of missing.</p>
             <div class="diff">
                 <div class="h">tinygrad/mixin/rand.py · dropout</div>
                 <div class="rm">- if p == 1: return self.const_like(0)</div>
                 <div class="ad">+ if p == 1: return self * 0</div>
             </div>
-            <div class="ba">
+            <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · const_like(0)</span>
-                    <svg viewBox="0 0 300 150" role="img" aria-label="x is disconnected from the zeros constant, so backward never reaches x">
+                    <svg viewBox="0 0 300 140" role="img" aria-label="x is disconnected from the zeros constant, so the backward pass never reaches x">
+                        <path d="M257 58 L257 90 L155 90 L155 60" fill="none" stroke="rgba(163,106,19,.35)" stroke-dasharray="4 3"/>
+                        <circle class="dot fwdB" r="5" fill="#11100e"/>
+                        <circle class="dot bwdB" r="5" fill="#a36a13"/>
                         <rect x="10" y="20" width="70" height="34" fill="#fff" stroke="rgba(17,16,14,.4)"/><text x="45" y="42" text-anchor="middle">x</text>
                         <rect x="115" y="20" width="80" height="34" fill="#fff" stroke="#9f2d20"/><text x="155" y="42" text-anchor="middle">const 0</text>
                         <rect x="225" y="20" width="65" height="34" fill="#fff" stroke="rgba(17,16,14,.4)"/><text x="257" y="42" text-anchor="middle">loss</text>
                         <line x1="195" y1="37" x2="221" y2="37" stroke="#11100e"/><path d="M221 33 L227 37 L221 41 Z" fill="#11100e"/>
-                        <line x1="82" y1="37" x2="112" y2="37" stroke="#9f2d20" stroke-dasharray="3 3"/><text x="97" y="30" text-anchor="middle" style="fill:#9f2d20;font-size:14px">×</text>
-                        <path d="M257 58 L257 90 L155 90 L155 60" fill="none" stroke="#a36a13" stroke-dasharray="4 3"/><path d="M151 64 L155 57 L159 64 Z" fill="#a36a13"/>
-                        <text x="205" y="106" text-anchor="middle" style="fill:#a36a13">backward stops here</text>
-                        <text x="45" y="80" text-anchor="middle" style="fill:#9f2d20;font-weight:700">grad = None</text>
+                        <line x1="82" y1="37" x2="112" y2="37" stroke="#9f2d20" stroke-dasharray="3 3"/><text x="97" y="30" text-anchor="middle" style="fill:#9f2d20;font-size:15px">×</text>
+                        <text class="fade" style="--d:3.3s" x="45" y="80" text-anchor="middle" style="fill:#9f2d20;font-weight:700">grad = None</text>
                     </svg>
                 </div>
                 <div class="pn after"><span class="tag">AFTER · self * 0</span>
-                    <svg viewBox="0 0 300 150" role="img" aria-label="x flows through times zero into the loss, so backward reaches x with gradient 0">
+                    <svg viewBox="0 0 300 140" role="img" aria-label="x flows through times zero into the loss, so the backward pass reaches x with gradient 0">
+                        <path d="M257 58 L257 90 L45 90 L45 60" fill="none" stroke="rgba(163,106,19,.35)" stroke-dasharray="4 3"/>
+                        <circle class="dot fwdA" r="5" fill="#11100e"/>
+                        <circle class="dot bwdA" r="5" fill="#a36a13"/>
                         <rect x="10" y="20" width="70" height="34" fill="#fff" stroke="rgba(17,16,14,.4)"/><text x="45" y="42" text-anchor="middle">x</text>
                         <rect x="115" y="20" width="80" height="34" fill="#fff" stroke="#1f4f7a"/><text x="155" y="42" text-anchor="middle">x × 0</text>
                         <rect x="225" y="20" width="65" height="34" fill="#fff" stroke="rgba(17,16,14,.4)"/><text x="257" y="42" text-anchor="middle">loss</text>
                         <line x1="80" y1="37" x2="111" y2="37" stroke="#11100e"/><path d="M111 33 L117 37 L111 41 Z" fill="#11100e"/>
                         <line x1="195" y1="37" x2="221" y2="37" stroke="#11100e"/><path d="M221 33 L227 37 L221 41 Z" fill="#11100e"/>
-                        <path d="M257 58 L257 90 L45 90 L45 60" fill="none" stroke="#a36a13" stroke-dasharray="4 3"/><path d="M41 64 L45 57 L49 64 Z" fill="#a36a13"/>
-                        <text x="150" y="106" text-anchor="middle" style="fill:#a36a13">backward reaches x</text>
-                        <text x="45" y="130" text-anchor="middle" style="fill:#1f4f7a;font-weight:700">grad = 0</text>
+                        <text class="fade" style="--d:3.6s" x="45" y="122" text-anchor="middle" style="fill:#1f4f7a;font-weight:700">grad = 0</text>
                     </svg>
                 </div>
             </div>
-            <p class="cap">Same forward output either way. The difference is only whether the graph still connects to x.</p>
 
-            <!-- 5 -->
             <h2 id="f5">5. Expanded tensors wouldn’t load</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19557">#19557</a> · merged Nov 24 · tinygrad/nn/state.py</p>
-            <p>I hit this while testing a llama checkpoint that had an expanded weight: loading failed with a shape mismatch. An expanded tensor in PyTorch doesn’t store its repeats. <code>torch.tensor([1.]).expand(2)</code> keeps one value in storage, plus a size of 2 and a stride of 0. Stride 0 means “don’t move”, so both positions read the same stored value.</p>
-            <p>tinygrad rebuilds strided tensors by sliding a window over the storage with <code>unfold</code>, one dimension at a time. With a stride of 0 there’s nothing to slide over, so you get one window instead of two, and reshaping 1 value into a size of 2 fails. The fix expands the window dimension to the size it’s supposed to have. In the normal strided case it’s already that size, so nothing changes there.</p>
             <div class="diff">
                 <div class="h">tinygrad/nn/state.py · _rebuild_tensor_v2</div>
                 <div class="rm">- for s,st in zip(size, stride): ret = ret.unfold(-1, ret.shape[-1]-(s-1)*st, max(st, 1))</div>
                 <div class="ad">+ for s,st in zip(size, stride): ret = ret.unfold(-1, ret.shape[-1]-(s-1)*st, max(st, 1)).expand(*ret.shape[:-1], s, -1)</div>
             </div>
-            <div class="ba">
+            <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · unfold only</span>
-                    <span class="lbl">Saved: storage [1.0] · size (2,) · stride (0,)</span>
-                    <div class="flow"><span class="st">[1.0]</span><span class="ar">→ unfold →</span><span class="st">[[1.0]]</span><span class="ar">→ reshape(2) →</span><span class="st bad">shape mismatch</span></div>
-                    <p>One window, one value. There’s nothing to fill the second slot.</p>
+                    <span class="lbl">storage [1.0] · size (2,) · stride (0,)</span>
+                    <div class="flow"><span class="st in" style="--d:0.2s">[1.0]</span><span class="ar in" style="--d:0.7s">→ unfold →</span><span class="st mat in" style="--d:1.1s"><span>[1.0]</span></span><span class="ar in" style="--d:1.7s">→ reshape(2) →</span><span class="pop" style="--d:2.2s"><span class="st bad shake" style="--d:2.7s">shape mismatch</span></span></div>
                 </div>
                 <div class="pn after"><span class="tag">AFTER · unfold, then expand</span>
-                    <span class="lbl">Saved: storage [1.0] · size (2,) · stride (0,)</span>
-                    <div class="flow"><span class="st">[1.0]</span><span class="ar">→ unfold →</span><span class="st">[[1.0]]</span><span class="ar">→ expand →</span><span class="st">[[1.0], [1.0]]</span><span class="ar">→ reshape(2) →</span><span class="st good">[1.0, 1.0]</span></div>
-                    <p>The repeat is restored, matching what PyTorch gives you.</p>
+                    <span class="lbl">storage [1.0] · size (2,) · stride (0,)</span>
+                    <div class="flow"><span class="st in" style="--d:0.2s">[1.0]</span><span class="ar in" style="--d:0.7s">→ unfold →</span><span class="st in" style="--d:1.1s">[1.0]</span><span class="ar in" style="--d:1.7s">→ expand →</span><span class="st mat in" style="--d:2.1s"><span>[1.0]</span><span class="drop" style="--d:2.4s">[1.0]</span></span></div>
+                    <div class="flow"><span class="ar in" style="--d:2.9s">→ reshape(2) →</span><span class="pop" style="--d:3.3s"><span class="st good">[1.0, 1.0]</span></span></div>
                 </div>
             </div>
-            <p class="cap">The new test saves a small, deliberately expanded tensor like this one with <code>torch.save</code> and checks that tinygrad loads <code>[1., 1.]</code>. It proves expanded tensors load, not a full llama checkpoint.</p>
 
-            <!-- 6 -->
             <h2 id="f6">6. BatchNorm crashed in mixed precision</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19630">#19630</a> · merged Nov 27 · tinygrad/nn/__init__.py</p>
-            <p>While testing a convolution block from <code>beautiful_cifar</code> with BatchNorm’s running stats turned on for inference, training crashed with <code>assign dtype mismatch dtypes.f16 != dtypes.f32</code>.</p>
-            <p>The example sets the default float to half precision, so the running mean and variance were created as float16. But BatchNorm was getting float32 input. The update mixes the two, so the result gets promoted to float32, and then it’s assigned back into a float16 buffer. The fix casts the update to the running stats’ own dtype before assigning.</p>
             <div class="diff">
                 <div class="h">tinygrad/nn/__init__.py · BatchNorm.__call__</div>
                 <div class="rm">- self.running_mean.assign((1-self.momentum) * self.running_mean + self.momentum * batch_mean.detach())</div>
@@ -260,38 +243,36 @@
                 <div class="ad">+ self.running_var.assign(((1-self.momentum) * self.running_var + self.momentum * x.numel()/(x.numel()-x.shape[1]) * batch_var.detach())</div>
                 <div class="ad">+ .cast(self.running_var.dtype))</div>
             </div>
-            <div class="ba">
+            <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · assign the promoted result</span>
-                    <div class="flow"><span class="st">running_mean <span class="dt f16">f16</span></span><span class="ar">+</span><span class="st">batch_mean <span class="dt f32">f32</span></span></div>
-                    <div class="flow" style="margin-top:0.35rem"><span class="ar">→</span><span class="st">update <span class="dt f32">f32</span></span><span class="ar">→ assign into</span><span class="st bad">f16 buffer ✗</span></div>
-                    <p><code>assign dtype mismatch dtypes.f16 != dtypes.f32</code></p>
+                    <div class="flow"><span class="st in" style="--d:0.2s">running_mean <span class="dt f16">f16</span></span><span class="ar in" style="--d:0.5s">+</span><span class="st in" style="--d:0.6s">batch_mean <span class="dt f32">f32</span></span></div>
+                    <div class="flow"><span class="ar in" style="--d:1.1s">→</span><span class="pop" style="--d:1.3s"><span class="st">update <span class="dt f32">f32</span></span></span><span class="ar in" style="--d:1.9s">→ assign →</span><span class="in" style="--d:2.2s"><span class="st bad shake" style="--d:2.7s">buffer <span class="dt f16">f16</span> <span class="pop" style="--d:2.9s">✗</span></span></span></div>
                 </div>
                 <div class="pn after"><span class="tag">AFTER · cast, then assign</span>
-                    <div class="flow"><span class="st">running_mean <span class="dt f16">f16</span></span><span class="ar">+</span><span class="st">batch_mean <span class="dt f32">f32</span></span></div>
-                    <div class="flow" style="margin-top:0.35rem"><span class="ar">→</span><span class="st">update <span class="dt f32">f32</span></span><span class="ar">→ .cast →</span><span class="st">update <span class="dt f16">f16</span></span><span class="ar">→ assign</span><span class="st good">✓</span></div>
-                    <p>The stats stay in whatever dtype they were created with.</p>
+                    <div class="flow"><span class="st in" style="--d:0.2s">running_mean <span class="dt f16">f16</span></span><span class="ar in" style="--d:0.5s">+</span><span class="st in" style="--d:0.6s">batch_mean <span class="dt f32">f32</span></span></div>
+                    <div class="flow"><span class="ar in" style="--d:1.1s">→</span><span class="pop" style="--d:1.3s"><span class="st">update <span class="dt f32">f32</span></span></span><span class="ar in" style="--d:1.9s">→ .cast →</span><span class="pop" style="--d:2.3s"><span class="st">update <span class="dt f16">f16</span></span></span></div>
+                    <div class="flow"><span class="ar in" style="--d:2.9s">→ assign →</span><span class="in" style="--d:3.2s"><span class="st good">buffer <span class="dt f16">f16</span> <span class="pop" style="--d:3.6s">✓</span></span></span></div>
                 </div>
             </div>
-            <p>The test runs BatchNorm with float16 defaults on float32 input <code>[[1.], [3.]]</code> with momentum 0.5, and checks the numbers come out right:</p>
-            <div class="diff">
-                <div class="h">what the test checks</div>
-                <div>running_mean = 0.5 × 0 + 0.5 × 2       = 1.0</div>
-                <div>running_var  = 0.5 × 1 + 0.5 × (2/1) × 1 = 1.5</div>
-            </div>
-            <p class="cap">The batch mean of [1, 3] is 2 and its biased variance is 1. The 2/1 factor is BatchNorm’s unbiased correction, numel / (numel − channels).</p>
 
-            <h2>What I took away</h2>
-            <ul class="tk">
-                <li><strong>Real workflows find bugs.</strong> Four were motivated by example or checkpoint workflows: the MNIST example, the MNIST GAN, a llama checkpoint, <code>beautiful_cifar</code>.</li>
-                <li><strong>Edge values are where things break.</strong> A tuple instead of an int, <code>-1</code> as a label, <code>p = 1</code>, a stride of 0, a missing batch dimension, two float types at once.</li>
-                <li><strong>Small diffs, always with a test.</strong> Every fix is 1 to 4 lines, and every one ships with a test that pins the exact case, sometimes checked against PyTorch.</li>
-            </ul>
-            <p class="cap" style="margin-top:1.4rem">All six PRs are in <a href="https://github.com/tinygrad/tinygrad">tinygrad</a>: <a href="https://github.com/tinygrad/tinygrad/pull/19325">#19325</a>, <a href="https://github.com/tinygrad/tinygrad/pull/19353">#19353</a>, <a href="https://github.com/tinygrad/tinygrad/pull/19337">#19337</a>, <a href="https://github.com/tinygrad/tinygrad/pull/19520">#19520</a>, <a href="https://github.com/tinygrad/tinygrad/pull/19557">#19557</a>, <a href="https://github.com/tinygrad/tinygrad/pull/19630">#19630</a>.</p>
         </main>
 
         <footer>
             <p>© 2026 Nino Risteski</p>
         </footer>
     </div>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.fx .anim').forEach(fig => {
+    let timer = null;
+    const run = () => { fig.classList.remove('run'); void fig.offsetWidth; fig.classList.add('run'); };
+    new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { if (!timer) { run(); timer = setInterval(run, 6000); } }
+      else { clearInterval(timer); timer = null; }
+    }), { threshold: 0.4 }).observe(fig);
+  });
+})();
+</script>
 </body>
 </html>
