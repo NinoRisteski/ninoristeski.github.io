@@ -226,7 +226,7 @@
             <!-- 5 -->
             <h2 id="f5">5. Expanded tensors wouldn’t load</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19557">#19557</a> · merged Nov 24 · tinygrad/nn/state.py</p>
-            <p>While testing a llama checkpoint that had an expanded weight, loading failed with a shape mismatch. An expanded tensor in PyTorch doesn’t store its repeats. <code>torch.tensor([1.]).expand(2)</code> keeps one value in storage, plus a size of 2 and a stride of 0. Stride 0 means “don’t move”, so both positions read the same stored value.</p>
+            <p>I hit this while testing a llama checkpoint that had an expanded weight: loading failed with a shape mismatch. An expanded tensor in PyTorch doesn’t store its repeats. <code>torch.tensor([1.]).expand(2)</code> keeps one value in storage, plus a size of 2 and a stride of 0. Stride 0 means “don’t move”, so both positions read the same stored value.</p>
             <p>tinygrad rebuilds strided tensors by sliding a window over the storage with <code>unfold</code>, one dimension at a time. With a stride of 0 there’s nothing to slide over, so you get one window instead of two, and reshaping 1 value into a size of 2 fails. The fix expands the window dimension to the size it’s supposed to have. In the normal strided case it’s already that size, so nothing changes there.</p>
             <div class="diff">
                 <div class="h">tinygrad/nn/state.py · _rebuild_tensor_v2</div>
@@ -245,12 +245,12 @@
                     <p>The repeat is restored, matching what PyTorch gives you.</p>
                 </div>
             </div>
-            <p class="cap">The new test saves exactly this tensor with <code>torch.save</code> and checks that tinygrad loads <code>[1., 1.]</code>.</p>
+            <p class="cap">The new test saves a small, deliberately expanded tensor like this one with <code>torch.save</code> and checks that tinygrad loads <code>[1., 1.]</code>. It proves expanded tensors load, not a full llama checkpoint.</p>
 
             <!-- 6 -->
             <h2 id="f6">6. BatchNorm crashed in mixed precision</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19630">#19630</a> · merged Nov 27 · tinygrad/nn/__init__.py</p>
-            <p>In the <code>beautiful_cifar</code> example I turned on BatchNorm’s running stats for inference, and training crashed with <code>assign dtype mismatch dtypes.f16 != dtypes.f32</code>.</p>
+            <p>While testing a convolution block from <code>beautiful_cifar</code> with BatchNorm’s running stats turned on for inference, training crashed with <code>assign dtype mismatch dtypes.f16 != dtypes.f32</code>.</p>
             <p>The example sets the default float to half precision, so the running mean and variance were created as float16. But BatchNorm was getting float32 input. The update mixes the two, so the result gets promoted to float32, and then it’s assigned back into a float16 buffer. The fix casts the update to the running stats’ own dtype before assigning.</p>
             <div class="diff">
                 <div class="h">tinygrad/nn/__init__.py · BatchNorm.__call__</div>
@@ -282,9 +282,9 @@
 
             <h2>What I took away</h2>
             <ul class="tk">
-                <li><strong>Run real code.</strong> Four of the six came from running something real: the MNIST example, the MNIST GAN, a llama checkpoint, <code>beautiful_cifar</code>. Unit tests had missed all of them.</li>
+                <li><strong>Real workflows find bugs.</strong> Four were motivated by example or checkpoint workflows: the MNIST example, the MNIST GAN, a llama checkpoint, <code>beautiful_cifar</code>.</li>
                 <li><strong>Edge values are where things break.</strong> A tuple instead of an int, <code>-1</code> as a label, <code>p = 1</code>, a stride of 0, a missing batch dimension, two float types at once.</li>
-                <li><strong>Small diffs, always with a test.</strong> Every fix is 1 to 4 lines, and every one ships with a test that pins the exact case, usually checked against PyTorch.</li>
+                <li><strong>Small diffs, always with a test.</strong> Every fix is 1 to 4 lines, and every one ships with a test that pins the exact case, sometimes checked against PyTorch.</li>
             </ul>
             <p class="cap" style="margin-top:1.4rem">All six PRs are in <a href="https://github.com/tinygrad/tinygrad">tinygrad</a>: <a href="https://github.com/tinygrad/tinygrad/pull/19325">#19325</a>, <a href="https://github.com/tinygrad/tinygrad/pull/19353">#19353</a>, <a href="https://github.com/tinygrad/tinygrad/pull/19337">#19337</a>, <a href="https://github.com/tinygrad/tinygrad/pull/19520">#19520</a>, <a href="https://github.com/tinygrad/tinygrad/pull/19557">#19557</a>, <a href="https://github.com/tinygrad/tinygrad/pull/19630">#19630</a>.</p>
         </main>
