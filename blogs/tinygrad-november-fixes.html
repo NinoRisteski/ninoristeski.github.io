@@ -80,8 +80,43 @@
         .run .fwdA { animation:fx-fwdA 1.3s linear 0.3s both; }
         .run .bwdA { animation:fx-bwdA 1.9s linear 1.7s both; }
 
+        .fx .pn.ctx { margin:0.9rem 0 0; border-top:3px solid var(--text-color); min-height:0; }
+        .fx .ctx .tag { color:var(--text-color); }
+        .fx .ctx + .ba { margin-top:0.6rem; }
+        .fx .csvg { max-width:480px; margin:0.2rem auto 0.4rem; }
+        .fx .smp { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.5rem; max-width:480px; margin:0 auto; }
+        .fx .sm { display:flex; flex-direction:column; align-items:center; gap:0.35rem; border:1px solid var(--line); padding:0.45rem 0.3rem; }
+        .fx .sm > div:first-child { display:flex; flex-direction:column; align-items:center; gap:0.3rem; }
+        .fx .img { display:flex; align-items:center; justify-content:center; width:38px; height:38px; background:var(--soft); font:0.62rem var(--mono); color:var(--mut); }
+        .fx .bar { display:block; width:100%; height:8px; background:var(--soft); }
+        .fx .bar > span { display:block; height:100%; background:var(--gold); transform-origin:left; }
+        .fx .skip { display:inline-block; font-size:0.6rem; font-weight:700; letter-spacing:0.08em; color:var(--mut); text-transform:uppercase; }
+        .fx .dim { opacity:0.35; }
+        .fx .nl { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .fx .tbl { display:flex; flex-direction:column; gap:3px; }
+        .fx .tbl .cells { align-items:center; flex-wrap:nowrap; }
+        .fx .tbl .cell { min-width:0; flex:0 0 auto; font-size:0.6rem; padding:0.2rem 0.25rem; }
+        .fx .tbl .ar { font:0.6rem var(--mono); margin-left:0.3rem; white-space:nowrap; }
+        .fx .ax { display:block; margin-top:0.4rem; font:0.6rem var(--mono); color:var(--mut); }
+        .fx .dr { display:flex; align-items:center; gap:0.8rem; margin:0.3rem 0; font-size:0.7rem; }
+        .fx .dr .mono { width:3.6rem; }
+        .fx .nus { display:flex; gap:4px; }
+        .fx .nu { display:inline-block; width:18px; height:18px; background:var(--blue); border:1px solid var(--blue); }
+        .fx .nu.off { background:#fff; border:1px dashed var(--line); }
+        @keyframes fx-off { from { background:var(--blue); border:1px solid var(--blue); } }
+        @keyframes fx-dim { from { opacity:1; } }
+        @keyframes fx-grow { from { transform:scaleX(0); } }
+        @keyframes fx-draw { from { stroke-dashoffset:80; } }
+        @keyframes fx-kx { from { transform:translateX(0); } to { transform:translateX(60px); } }
+        @keyframes fx-ky { from { transform:translateY(0); } to { transform:translateY(60px); } }
+        .run .offk { animation:fx-off 0.3s ease var(--d,0s) both; }
+        .run .dim { animation:fx-dim 0.4s ease var(--d,0s) both; }
+        .run .grow { animation:fx-grow 0.6s ease-out var(--d,0s) both; }
+        .run .draw { animation:fx-draw 0.5s ease-out var(--d,0s) both; }
+        .run .kx { animation:fx-kx 1s steps(4, jump-none) 0.5s 4 both; }
+        .run .ky { animation:fx-ky 4s steps(4, jump-none) 0.5s both; }
         @media (prefers-reduced-motion: reduce) { .fx .run * { animation:none !important; } }
-        @media (max-width:640px) { .fx .ba { grid-template-columns:1fr; } .fx .pn { min-height:0; } }
+        @media (max-width:640px) { .fx .ba, .fx .nl { grid-template-columns:1fr; } .fx .pn { min-height:0; } }
     </style>
 </head>
 <body>
@@ -97,6 +132,19 @@
         <main class="blog-post-content fx">
             <h2 id="f1">1. Conv2d said no to stride=(1, 1)</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19325">#19325</a> · merged Nov 14 · tinygrad/nn/__init__.py</p>
+            <div class="pn ctx anim" data-cycle="7000"><span class="tag">CONTEXT · padding='same' keeps the output the size of the input</span>
+                <svg class="csvg" viewBox="0 0 420 220" role="img" aria-label="A 3 by 3 kernel slides one step at a time over a zero-padded 4 by 4 input, producing a 4 by 4 output">
+                    <rect x="10" y="10" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="30" y="10" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="50" y="10" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="70" y="10" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="90" y="10" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="110" y="10" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="10" y="30" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="30" y="30" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="50" y="30" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="70" y="30" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="90" y="30" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="110" y="30" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="10" y="50" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="30" y="50" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="50" y="50" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="70" y="50" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="90" y="50" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="110" y="50" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="10" y="70" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="30" y="70" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="50" y="70" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="70" y="70" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="90" y="70" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="110" y="70" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="10" y="90" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="30" y="90" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="50" y="90" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="70" y="90" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="90" y="90" width="20" height="20" fill="#f1f0eb" stroke="rgba(17,16,14,.4)"/><rect x="110" y="90" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="10" y="110" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="30" y="110" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="50" y="110" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="70" y="110" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="90" y="110" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/><rect x="110" y="110" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.25)" stroke-dasharray="3 2"/>
+                    <rect x="200" y="30" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="220" y="30" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="240" y="30" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="260" y="30" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="200" y="50" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="220" y="50" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="240" y="50" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="260" y="50" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="200" y="70" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="220" y="70" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="240" y="70" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="260" y="70" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="200" y="90" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="220" y="90" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="240" y="90" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect x="260" y="90" width="20" height="20" fill="#fff" stroke="rgba(17,16,14,.4)"/><rect class="fade" style="--d:0.50s" x="200" y="30" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:0.75s" x="220" y="30" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:1.00s" x="240" y="30" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:1.25s" x="260" y="30" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:1.50s" x="200" y="50" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:1.75s" x="220" y="50" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:2.00s" x="240" y="50" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:2.25s" x="260" y="50" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:2.50s" x="200" y="70" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:2.75s" x="220" y="70" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:3.00s" x="240" y="70" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:3.25s" x="260" y="70" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:3.50s" x="200" y="90" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:3.75s" x="220" y="90" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:4.00s" x="240" y="90" width="20" height="20" fill="#1f4f7a" stroke="#fff"/><rect class="fade" style="--d:4.25s" x="260" y="90" width="20" height="20" fill="#1f4f7a" stroke="#fff"/>
+                    <g class="ky"><g class="kx"><rect x="10" y="10" width="60" height="60" fill="rgba(163,106,19,.15)" stroke="#a36a13" stroke-width="2"/></g></g>
+                    <line x1="145" y1="70" x2="182" y2="70" stroke="#11100e"/><path d="M182 66 L188 70 L182 74 Z" fill="#11100e"/>
+                    <text x="70" y="150" text-anchor="middle" style="fill:rgba(17,16,14,.62);font-size:11px">input + zero padding</text>
+                    <text x="240" y="130" text-anchor="middle" style="fill:rgba(17,16,14,.62);font-size:11px">output · same size</text>
+                    <g class="fade" style="--d:4.70s"><rect x="60" y="176" width="90" height="28" fill="#fff" stroke="#11100e"/><text x="105" y="195" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">stride=1</text></g>
+                    <text class="fade" style="--d:5.10s" x="175" y="195" text-anchor="middle" style="font-size:18px">≡</text>
+                    <g class="fade" style="--d:5.50s"><rect x="200" y="176" width="120" height="28" fill="#fff" stroke="#11100e"/><text x="260" y="195" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">stride=(1, 1)</text></g>
+                </svg>
+            </div>
             <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · stride != 1</span>
                     <div class="rows">
@@ -118,6 +166,10 @@
 
             <h2 id="f2">2. The loss was half what it should be</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19353">#19353</a> · merged Nov 15 · tinygrad/mixin/op.py</p>
+            <div class="pn ctx anim" data-cycle="6500"><span class="tag">CONTEXT · ignore_index=-1 means “skip this sample”</span>
+                <div class="smp"><div class="sm in" style="--d:0.20s"><div><span class="img">x1</span><span class="cell lab pop" style="--d:1.00s">3</span></div><span class="bar"><span class="grow" style="--d:2.50s" style="width:70%"></span></span></div><div class="sm in" style="--d:0.35s"><div class="dim" style="--d:1.90s"><span class="img">x2</span><span class="cell ign pop" style="--d:1.20s">-1</span></div><span class="skip pop" style="--d:2.00s">skip</span></div><div class="sm in" style="--d:0.50s"><div><span class="img">x3</span><span class="cell lab pop" style="--d:1.40s">7</span></div><span class="bar"><span class="grow" style="--d:2.90s" style="width:45%"></span></span></div><div class="sm in" style="--d:0.65s"><div class="dim" style="--d:1.90s"><span class="img">x4</span><span class="cell ign pop" style="--d:1.60s">-1</span></div><span class="skip pop" style="--d:2.00s">skip</span></div></div>
+                <div class="eq" style="text-align:center"><span class="in" style="--d:3.40s">mean loss = sum ÷ <b>2</b> labeled samples</span></div>
+            </div>
             <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · no mask when ignore_index=-1</span>
                     <span class="lbl">Labels</span>
@@ -137,6 +189,12 @@
 
             <h2 id="f3">3. nll_loss crashed without a batch</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19337">#19337</a> · merged Nov 16 · tinygrad/mixin/op.py</p>
+            <div class="pn ctx anim" data-cycle="6500"><span class="tag">CONTEXT · nll_loss picks the target class’s score from each row</span>
+                <div class="nl">
+                    <div class="in" style="--d:0.20s"><span class="lbl">batched · shape (3, 4)</span><div class="tbl"><div class="cells"><span class="cell">x[0,0]</span><span class="cell">x[0,1]</span><span class="cell pick goldin" style="--d:1.00s">x[0,2]</span><span class="cell">x[0,3]</span><span class="ar pop" style="--d:1.00s">target 2</span></div><div class="cells"><span class="cell pick goldin" style="--d:1.45s">x[1,0]</span><span class="cell">x[1,1]</span><span class="cell">x[1,2]</span><span class="cell">x[1,3]</span><span class="ar pop" style="--d:1.45s">target 0</span></div><div class="cells"><span class="cell">x[2,0]</span><span class="cell">x[2,1]</span><span class="cell">x[2,2]</span><span class="cell pick goldin" style="--d:1.90s">x[2,3]</span><span class="ar pop" style="--d:1.90s">target 3</span></div></div><span class="ax">dim 0 = samples ↓ · dim 1 = classes →</span></div>
+                    <div class="in" style="--d:2.70s"><span class="lbl">one sample · shape (4,)</span><div class="tbl"><div class="cells"><span class="cell">x[0]</span><span class="cell pick goldin" style="--d:3.80s">x[1]</span><span class="cell">x[2]</span><span class="cell">x[3]</span><span class="ar pop" style="--d:3.80s">target 1</span></div></div><span class="ax pop" style="--d:3.30s">dim 0 = classes → · there is no dim 1</span></div>
+                </div>
+            </div>
             <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · always gather on dim 1</span>
                     <span class="lbl">x, shape (2,) · target 1</span>
@@ -152,6 +210,11 @@
 
             <h2 id="f4">4. dropout(1.0) cut the gradient off</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19520">#19520</a> · merged Nov 23 · tinygrad/mixin/rand.py</p>
+            <div class="pn ctx anim" data-cycle="7000"><span class="tag">CONTEXT · dropout zeroes a fraction p of activations during training</span>
+                <div class="dr"><span class="mono in" style="--d:0.20s">p = 0.5</span><div class="nus in" style="--d:0.20s"><span class="nu"></span><span class="nu off offk" style="--d:1.00s"></span><span class="nu"></span><span class="nu off offk" style="--d:1.00s"></span><span class="nu off offk" style="--d:1.00s"></span><span class="nu"></span><span class="nu off offk" style="--d:1.00s"></span><span class="nu"></span></div></div>
+                <div class="dr"><span class="mono in" style="--d:1.80s">p = 1</span><div class="nus in" style="--d:1.80s"><span class="nu off offk" style="--d:2.50s"></span><span class="nu off offk" style="--d:2.50s"></span><span class="nu off offk" style="--d:2.50s"></span><span class="nu off offk" style="--d:2.50s"></span><span class="nu off offk" style="--d:2.50s"></span><span class="nu off offk" style="--d:2.50s"></span><span class="nu off offk" style="--d:2.50s"></span><span class="nu off offk" style="--d:2.50s"></span></div></div>
+                <div class="flow" style="margin-top:0.8rem"><span class="st in" style="--d:3.80s">forward</span><span class="ar in" style="--d:4.10s">→</span><span class="st in" style="--d:4.20s">loss</span><span class="ar in" style="--d:4.50s">→</span><span class="st in" style="--d:4.60s">backward</span><span class="ar in" style="--d:4.90s">→</span><span class="st in good" style="--d:5.00s">grad for every weight</span><span class="ar in" style="--d:5.30s">→</span><span class="st in" style="--d:5.40s">optimizer step</span></div>
+            </div>
             <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · const_like(0)</span>
                     <svg viewBox="0 0 300 140" role="img" aria-label="x is disconnected from the zeros constant, so the backward pass never reaches x">
@@ -183,6 +246,21 @@
 
             <h2 id="f5">5. Expanded tensors wouldn’t load</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19557">#19557</a> · merged Nov 24 · tinygrad/nn/state.py</p>
+            <div class="pn ctx anim" data-cycle="6500"><span class="tag">CONTEXT · PyTorch saves a tensor as storage + size + stride</span>
+                <svg class="csvg" viewBox="0 0 420 150" role="img" aria-label="With stride 1 each tensor element points at its own storage value; with stride 0 two tensor elements point at the same storage value">
+                    <text x="10" y="41" style="fill:rgba(17,16,14,.62);font-size:11px">storage</text>
+                    <text x="10" y="117" style="fill:rgba(17,16,14,.62);font-size:11px">tensor</text>
+                    <text class="fade" style="--d:0.20s" x="105" y="14" text-anchor="middle" style="font-size:12px;font-weight:700">stride 1</text>
+                    <g class="fade" style="--d:0.20s"><rect x="60" y="24" width="44" height="26" fill="#fff" stroke="#11100e"/><text x="82" y="41" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">1.0</text></g><g class="fade" style="--d:0.30s"><rect x="110" y="24" width="44" height="26" fill="#fff" stroke="#11100e"/><text x="132" y="41" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">2.0</text></g>
+                    <g class="fade" style="--d:0.50s"><rect x="60" y="100" width="44" height="26" fill="#fff" stroke="#11100e"/><text x="82" y="117" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">1.0</text></g><g class="fade" style="--d:0.60s"><rect x="110" y="100" width="44" height="26" fill="#fff" stroke="#11100e"/><text x="132" y="117" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">2.0</text></g>
+                    <line class="draw" style="--d:0.90s" x1="82" y1="100" x2="82" y2="52" stroke="#a36a13" stroke-width="2" stroke-dasharray="80"/><circle class="fade" style="--d:1.40s" cx="82" cy="52" r="3" fill="#a36a13"/><line class="draw" style="--d:1.00s" x1="132" y1="100" x2="132" y2="52" stroke="#a36a13" stroke-width="2" stroke-dasharray="80"/><circle class="fade" style="--d:1.50s" cx="132" cy="52" r="3" fill="#a36a13"/>
+                    <text class="fade" style="--d:1.70s" x="312" y="14" text-anchor="middle" style="font-size:12px;font-weight:700">stride 0</text>
+                    <g class="fade" style="--d:1.70s"><rect x="290" y="24" width="44" height="26" fill="#fff" stroke="#11100e"/><text x="312" y="41" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">1.0</text></g>
+                    <g class="fade" style="--d:2.00s"><rect x="250" y="100" width="44" height="26" fill="#fff" stroke="#11100e"/><text x="272" y="117" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">1.0</text></g><g class="fade" style="--d:2.10s"><rect x="330" y="100" width="44" height="26" fill="#fff" stroke="#11100e"/><text x="352" y="117" text-anchor="middle" style="font-family:ui-monospace,Menlo,monospace">1.0</text></g>
+                    <line class="draw" style="--d:2.40s" x1="272" y1="100" x2="305" y2="52" stroke="#a36a13" stroke-width="2" stroke-dasharray="80"/><circle class="fade" style="--d:2.90s" cx="305" cy="52" r="3" fill="#a36a13"/><line class="draw" style="--d:2.50s" x1="352" y1="100" x2="319" y2="52" stroke="#a36a13" stroke-width="2" stroke-dasharray="80"/><circle class="fade" style="--d:3.00s" cx="319" cy="52" r="3" fill="#a36a13"/>
+                </svg>
+                <div class="flow" style="justify-content:center"><span class="st in" style="--d:3.40s">torch.save</span><span class="ar in" style="--d:3.70s">→</span><span class="st in" style="--d:3.90s">file: storage, size, stride</span><span class="ar in" style="--d:4.30s">→</span><span class="st in good" style="--d:4.50s">tinygrad rebuilds the tensor</span></div>
+            </div>
             <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · unfold only</span>
                     <span class="lbl">storage [1.0] · size (2,) · stride (0,)</span>
@@ -197,6 +275,16 @@
 
             <h2 id="f6">6. BatchNorm crashed in mixed precision</h2>
             <p class="meta"><a href="https://github.com/tinygrad/tinygrad/pull/19630">#19630</a> · merged Nov 27 · tinygrad/nn/__init__.py</p>
+            <div class="pn ctx anim" data-cycle="6500"><span class="tag">CONTEXT · BatchNorm keeps running stats to use at inference</span>
+                <svg class="csvg" viewBox="0 0 420 180" role="img" aria-label="Batch means jump around from batch to batch while the running mean rises and smoothly tracks them">
+                    <line x1="40" y1="150" x2="410" y2="150" stroke="rgba(17,16,14,.4)"/>
+                    <text x="410" y="168" text-anchor="end" style="fill:rgba(17,16,14,.62);font-size:11px">batches →</text>
+                    <circle cx="48" cy="12" r="4" fill="#a36a13"/><text x="58" y="16" style="font-size:11px">batch mean</text>
+                    <line x1="140" y1="12" x2="160" y2="12" stroke="#1f4f7a" stroke-width="2.5"/><text x="166" y="16" style="font-size:11px">running mean</text>
+                    <line class="fade" style="--d:0.55s" x1="40" y1="150.0" x2="60" y2="126.0" stroke="#1f4f7a" stroke-width="2.5"/><line class="fade" style="--d:1.00s" x1="60" y1="126.0" x2="108" y2="118.8" stroke="#1f4f7a" stroke-width="2.5"/><line class="fade" style="--d:1.45s" x1="108" y1="118.8" x2="156" y2="97.0" stroke="#1f4f7a" stroke-width="2.5"/><line class="fade" style="--d:1.90s" x1="156" y1="97.0" x2="204" y2="93.7" stroke="#1f4f7a" stroke-width="2.5"/><line class="fade" style="--d:2.35s" x1="204" y1="93.7" x2="252" y2="81.8" stroke="#1f4f7a" stroke-width="2.5"/><line class="fade" style="--d:2.80s" x1="252" y1="81.8" x2="300" y2="85.4" stroke="#1f4f7a" stroke-width="2.5"/><line class="fade" style="--d:3.25s" x1="300" y1="85.4" x2="348" y2="78.4" stroke="#1f4f7a" stroke-width="2.5"/><line class="fade" style="--d:3.70s" x1="348" y1="78.4" x2="396" y2="78.3" stroke="#1f4f7a" stroke-width="2.5"/><circle class="fade" style="--d:0.40s" cx="60" cy="70.0" r="4" fill="#a36a13"/><circle class="fade" style="--d:0.85s" cx="108" cy="102.0" r="4" fill="#a36a13"/><circle class="fade" style="--d:1.30s" cx="156" cy="46.0" r="4" fill="#a36a13"/><circle class="fade" style="--d:1.75s" cx="204" cy="86.0" r="4" fill="#a36a13"/><circle class="fade" style="--d:2.20s" cx="252" cy="54.0" r="4" fill="#a36a13"/><circle class="fade" style="--d:2.65s" cx="300" cy="94.0" r="4" fill="#a36a13"/><circle class="fade" style="--d:3.10s" cx="348" cy="62.0" r="4" fill="#a36a13"/><circle class="fade" style="--d:3.55s" cx="396" cy="78.0" r="4" fill="#a36a13"/>
+                </svg>
+                <div class="flow" style="justify-content:center"><span class="pop" style="--d:4.30s"><span class="st">running stats <span class="dt f16">f16</span> half precision</span></span><span class="pop" style="--d:4.70s"><span class="st">input <span class="dt f32">f32</span> full precision</span></span></div>
+            </div>
             <div class="ba anim">
                 <div class="pn before"><span class="tag">BEFORE · assign the promoted result</span>
                     <div class="flow"><span class="st in" style="--d:0.2s">running_mean <span class="dt f16">f16</span></span><span class="ar in" style="--d:0.5s">+</span><span class="st in" style="--d:0.6s">batch_mean <span class="dt f32">f32</span></span></div>
@@ -222,7 +310,7 @@
     let timer = null;
     const run = () => { fig.classList.remove('run'); void fig.offsetWidth; fig.classList.add('run'); };
     new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { if (!timer) { run(); timer = setInterval(run, 6000); } }
+      if (e.isIntersecting) { if (!timer) { run(); timer = setInterval(run, +fig.dataset.cycle || 6000); } }
       else { clearInterval(timer); timer = null; }
     }), { threshold: 0.4 }).observe(fig);
   });
