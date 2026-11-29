@@ -310,7 +310,7 @@
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const SPEED = 0.55;  // playback rate: < 1 plays every animation slower
-  const PAUSE = 4000;  // ms to hold the finished frame before restarting
+  const PAUSE = 8000;  // ms to hold the finished frame before restarting
   document.querySelectorAll('.fx .anim').forEach(fig => {
     let timer = null;
     const run = () => {
